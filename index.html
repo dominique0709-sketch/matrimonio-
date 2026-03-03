@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johanna & Paolo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#fff7f9;
+color:#555;
+text-align:center;
+}
+
+section{
+padding:80px 20px;
+}
+
+h1,h2,h3{
+font-family:'Playfair Display', serif;
+color:#c6a15b;
+}
+
+.gold{
+color:#c6a15b;
+}
+
+.btn{
+background:#c6a15b;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.card{
+background:white;
+max-width:500px;
+margin:0 auto;
+padding:40px 25px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Pantalla inicial */
+
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#fff7f9;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+}
+
+.heart{
+font-size:70px;
+animation:beat 1s infinite;
+cursor:pointer;
+color:#c6a15b;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* Cuenta regresiva */
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.count-box{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Galería */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:10px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+/* Encuesta */
+
+input,textarea{
+width:90%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.radio-group{
+margin-top:10px;
+}
+
+.small-text{
+font-size:14px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+<div class="heart" onclick="start()">♥</div>
+<p class="gold">Pulsa</p>
+</div>
+
+<!-- PORTADA -->
+<section>
+<div class="card">
+<h1>Johanna & Paolo</h1>
+<h2>¡Nuestro matrimonio!</h2>
+<p>Te elijo hoy y por el resto de mi vida</p>
+</div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section>
+<div class="card">
+<h2>Faltan</h2>
+<div class="countdown">
+<div class="count-box"><div id="days"></div><small>Días</small></div>
+<div class="count-box"><div id="hours"></div><small>Horas</small></div>
+<div class="count-box"><div id="minutes"></div><small>Min</small></div>
+<div class="count-box"><div id="seconds"></div><small>Seg</small></div>
+</div>
+</div>
+</section>
+
+<!-- CEREMONIA -->
+<section>
+<div class="card">
+<div style="font-size:50px;">💍</div>
+<h2 class="gold">CEREMONIA</h2>
+<p>Novembre</p>
+<p><strong>Sábado 14 - 18:00 PM</strong></p>
+<p>Iglesia San Diego de Alcalá</p>
+<button class="btn" onclick="window.open('https://www.google.com/maps')">¿Cómo llegar?</button>
+</div>
+</section>
+
+<!-- CELEBRACION -->
+<section>
+<div class="card">
+<div style="font-size:50px;">🥂</div>
+<h2 class="gold">CELEBRACIÓN</h2>
+<p>Novembre</p>
+<p><strong>Sábado 14 - 21:00 PM</strong></p>
+<p>Sala de eventos</p>
+<button class="btn">¿Cómo llegar?</button>
+</div>
+</section>
+
+<!-- MUSICA -->
+<section>
+<div class="card">
+<div style="font-size:50px;">🎶</div>
+<h2>MÚSICA</h2>
+<p>¿Cuál es la canción que no puede faltar en la lista de reproducción de la fiesta?</p>
+<input type="text" placeholder="Sugerir canción - Nombre y artista">
+</div>
+</section>
+
+<!-- DRESS CODE -->
+<section>
+<div class="card">
+<h2>DRESS CODE</h2>
+<p>• Elegante.</p>
+<p>• Para hacer este día más especial, el blanco está reservado para la novia.</p>
+</div>
+</section>
+
+<!-- REGALOS -->
+<section>
+<div class="card">
+<div style="font-size:50px;">🎁</div>
+<h2>REGALOS</h2>
+<p>Si quieres darnos algo más que tu hermosa presencia</p>
+<button class="btn" onclick="document.getElementById('datos').style.display='block'">Ver más</button>
+
+<div id="datos" style="display:none; margin-top:15px;">
+<p><strong>Nombre:</strong></p>
+<p><strong>Banco:</strong></p>
+<p><strong>Tipo de cuenta:</strong></p>
+</div>
+</div>
+</section>
+
+<!-- CONFIRMACION -->
+<section>
+<div class="card">
+<h2>CONFIRMACIÓN</h2>
+<p>¿Nos acompañas en este día tan especial?</p>
+
+<div class="radio-group">
+<label><input type="radio" name="asistencia"> Sí, asisto.</label><br>
+<label><input type="radio" name="asistencia"> No puedo.</label>
+</div>
+
+<input type="text" placeholder="Nombre completo">
+<textarea placeholder="Ingrese información importante: ej: soy vegetariano/a, soy alérgico/a"></textarea>
+<button class="btn">Enviar</button>
+</div>
+</section>
+
+<!-- GALERIA -->
+<section>
+<div class="card">
+<h2>RETRATOS DE NUESTRO AMOR</h2>
+<p class="small-text">La clave es disfrutar cada momento</p>
+<div class="gallery">
+<!-- AQUÍ VAS A PONER TUS FOTOS -->
+</div>
+</div>
+</section>
+
+<script>
+
+function start(){
+document.getElementById("intro").style.display="none";
+}
+
+var countDownDate = new Date("Nov 14, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+
+var now = new Date().getTime();
+var distance = countDownDate - now;
+
+var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
